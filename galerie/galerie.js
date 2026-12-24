@@ -60,3 +60,22 @@ if (params.has('dernier')) {
   const first = document.querySelector('.year-section.active > .event');
   if (first && first.classList.contains('collapsible')) first.click();
 }
+
+// Couvertures des albums (images créées automatiquement, voir scripts/couvertures.py).
+// Un groupe dépliable prend la couverture de son premier album qui en a une.
+document.querySelectorAll('.event').forEach(event => {
+  const isGroup = event.classList.contains('collapsible');
+  const links = [...(isGroup ? event.nextElementSibling : event).querySelectorAll('a')];
+  const codes = links.map(link => link.href.split('/').pop());
+
+  const img = document.createElement('img');
+  img.className = 'cover';
+  img.alt = '';
+  img.loading = 'lazy';
+  img.onerror = () => {
+    if (codes.length) img.src = `couvertures/${codes.shift()}.jpg`;
+    else img.remove();
+  };
+  (isGroup ? event : links[0]).prepend(img);
+  img.onerror();
+});
