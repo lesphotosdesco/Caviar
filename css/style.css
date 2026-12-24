@@ -539,8 +539,85 @@ footer.footer { display: grid; grid-template-columns: 1fr auto 1fr; align-items:
 .pantheon .team-member h3 { color: #14203a; }
 @media (max-width: 768px) { .pantheon .pantheon-hero h1 { font-size: 2rem; } }
 
-/* Dernier événement (accueil) */
-.latest-event h3 { font-size: 1.6rem; margin: 0 0 20px; color: #333; }
+/* Pellicule des derniers événements (accueil) */
+.latest-event { gap: 30px; }
+.latest-event h2, .card h2 { color: #00AEEF; margin: 0; }
+.latest-event h2 { font-size: 2.5rem; }
+.film {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 12px;
+  width: 100%;
+  max-width: 900px;
+  padding: 34px 14px;
+  border-radius: 8px;
+  background-color: #101418;
+  /* perforations en haut et en bas */
+  background-image: linear-gradient(90deg, #fff 50%, transparent 50%), linear-gradient(90deg, #fff 50%, transparent 50%);
+  background-size: 26px 12px;
+  background-repeat: round no-repeat;
+  background-origin: content-box;
+  background-position: 0 -23px, 0 calc(100% + 23px);
+}
+.frame {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 170px;
+  padding: 18px 12px;
+  border-radius: 4px;
+  background: #fff;
+  color: #1E1E1E;
+  transition: transform 0.2s ease;
+}
+.frame:hover, .frame:focus-visible { transform: scale(1.03); }
+.frame h3 { margin: 0; max-width: 100%; font-size: 1.35rem; line-height: 1.2; overflow-wrap: break-word; }
+.frame-count { font-size: 0.95rem; color: #555; }
+.frame:first-child { background: #F36F21; color: #fff; }
+.frame:first-child h3 { font-size: 2.3rem; }
+.frame:first-child .frame-count { color: #fff; font-weight: 700; }
+.frame-new { background: #fff; color: #C24E08; font-size: 0.85rem; font-weight: 700; padding: 3px 12px; border-radius: 20px; }
+@media (max-width: 768px) {
+  .film { grid-template-columns: 1fr 1fr; }
+  .frame { min-height: 120px; }
+  .frame h3 { font-size: 1.1rem; }
+  .frame:first-child { grid-column: 1 / -1; min-height: 150px; }
+  .frame:first-child h3 { font-size: 1.9rem; }
+}
+@media (prefers-reduced-motion: reduce) { .frame { transition: none; } }
+
+/* Histoire du nom (accueil) */
+.name-story { margin-top: 35px; padding: 24px 20px; background: #f9f9f9; border-radius: 12px; }
+.name-story h3 { margin: 0 0 10px; font-size: 1.4rem; color: #00AEEF; }
+.name-story p { margin: 0; }
+.name-story blockquote { margin: 12px 0; font-size: 1.35rem; font-weight: 700; line-height: 1.4; color: #F36F21; }
+
+/* Chiffres (accueil) */
+.stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px 50px; margin-top: 30px; color: #333; }
+.stats strong { display: block; font-size: 2.8rem; line-height: 1.1; color: #F36F21; }
+[hidden] { display: none !important; }
+
+/* Trois cartes (accueil) */
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: stretch; margin-bottom: 0; padding-bottom: 0; }
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 24px;
+  text-align: center;
+  background: #fff;
+  border-radius: 12px;
+  border-top: 4px solid #00AEEF;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+.card svg { width: 48px; height: 48px; color: #F36F21; margin-bottom: 14px; }
+.card h2 { font-size: 1.7rem; }
+.card p { line-height: 1.6; color: #333; margin: 14px 0 24px; }
+.card .btn-primary { margin-top: auto; }
+@media (max-width: 900px) { .cards { grid-template-columns: minmax(0, 1fr); max-width: 480px; margin-left: auto; margin-right: auto; } }
 
 /* Menu : page actuelle */
 header nav a { border-bottom: 2px solid transparent; }
@@ -550,13 +627,6 @@ header nav a.active { color: #00AEEF; border-bottom-color: #00AEEF; }
 
 /* Glissement au doigt : on garde le défilement vertical et le zoom à deux doigts */
 .carousel, .carousel-zoom-overlay { touch-action: pan-y pinch-zoom; }
-
-/* Panthéon : séparation équipe actuelle / anciens */
-.promo-tabs { align-items: center; }
-.promo-label { color: #14203a; font-weight: 700; margin-left: 12px; padding-left: 24px; border-left: 2px solid #c9a44c; }
-@media (max-width: 768px) {
-  .promo-label { flex-basis: 100%; text-align: center; margin: 6px 0 0; padding: 0; border-left: none; }
-}
 
 /* Page 404 */
 .not-found { text-align: center; }

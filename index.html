@@ -46,11 +46,8 @@
 
   <!-- Rempli automatiquement à partir de galerie/galerie.html (js/dernier-evenement.js) -->
   <section class="section section-centered latest-event" id="dernier-evenement" hidden>
-    <div class="text">
-      <h2>Dernier événement</h2>
-      <h3></h3>
-      <a class="btn-primary">Voir les photos</a>
-    </div>
+    <h2>Derniers événements</h2>
+    <div class="film"></div>
   </section>
 
   <section id="qui-sommes-nous" class="section section-centered">
@@ -65,6 +62,17 @@
     Des soirées étudiantes aux événements phares tels que le Gala, le Cartel des Mines, ou encore les projets associatifs, le Club Caviar saisit l’essence de chaque instant, avec créativité et professionnalisme.<br><br>
     À travers ses productions, le club met en valeur la richesse de la vie à IMT Mines Albi et laisse une trace visuelle durable des souvenirs partagés par les élèves.
   </p>
+  <div class="name-story">
+    <h3>Pourquoi « Caviar » ?</h3>
+    <p>À l'époque, on répétait souvent au club photo :</p>
+    <blockquote>« Ouais, c'est du caviar, les photos que vous avez prises ! »</blockquote>
+    <p>Et c'est resté.</p>
+  </div>
+  <!-- Chiffres comptés automatiquement dans la galerie -->
+  <div class="stats" hidden>
+    <div><strong id="nombre-albums"></strong> albums</div>
+    <div><strong id="nombre-annees"></strong> années de souvenirs</div>
+  </div>
 </div>
 
 <div class="carousel">
@@ -105,33 +113,26 @@
 </section>
 
  
-<section class="section section-centered">
-  <div class="text">
+<section class="section cards">
+  <article class="card">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-6 9 6z"/><path d="M5 12v6M9.7 12v6M14.3 12v6M19 12v6M3 21h18"/></svg>
     <h2>Panthéon</h2>
-    <p>Découvrez les membres passés et présents du Club Caviar, et explorez leurs travaux sur Instagram, leurs portfolios ou autres projets personnels. Vous y trouverez aussi leurs contacts.</p>
+    <p>Les membres passés et présents du Club Caviar : leurs travaux, leurs portfolios, leur Instagram et leurs contacts.</p>
     <a href="pantheon.html" class="btn-primary">Accéder au Panthéon</a>
-  </div>
+  </article>
+  <article class="card">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M4 17l5-4 3 2 4-4 5 5"/></svg>
+    <h2>Galerie</h2>
+    <p>Soirées, afterworks, week-ends, Cartel, galas... Tous nos albums photo et vidéo pour revivre les temps forts de l'année.</p>
+    <a href="galerie/galerie.html" class="btn-primary">Voir la galerie</a>
+  </article>
+  <article class="card">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>
+    <h2>Services</h2>
+    <p>Un tournage, un shooting ou un événement ? Le club prête du matériel photo et vidéo aux élèves de l'école.</p>
+    <a href="services.html" class="btn-primary">Nos services</a>
+  </article>
 </section>
-
-
- 
-  <section class="section section-centered">
-    <div class="text">
-      <h2>Galerie</h2>
-      <p>La galerie du Club Caviar vous donne accès à des centaines de souvenirs capturés lors des événements de l’année : soirées, afterwork , week-ends, cartel, galas...<br> Découvrez nos albums photo et vidéo pour revivre les temps forts de la vie étudiante à Mines Albi.</p>
-      <a href="galerie/galerie.html" class="btn-primary">Voir la galerie</a>
-    </div>
-  </section>
-
- 
-  <section class="section section-centered">
-    <div class="text">
-      <h2>Services</h2>
-      <p>Besoin de matériel pour un tournage, un shooting ou un événement ? Le Club Caviar propose le prêt de matériel photo et vidéo aux élèves de l’école. <br>
-Vous trouverez ici tous les services que nous offrons, ainsi que les démarches simples à suivre pour faire votre demande.</p>
-      <a href="services.html" class="btn-primary">Nos services</a>
-    </div>
-  </section>
 
 </main>
 

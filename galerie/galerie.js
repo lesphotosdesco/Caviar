@@ -52,13 +52,17 @@ document.querySelectorAll('.year-section').forEach(section => {
   });
 });
 
-// Arrivée depuis « Dernier événement » sur l'accueil
+// Arrivée depuis la pellicule de l'accueil : on ouvre l'événement choisi
 const params = new URLSearchParams(window.location.search);
-if (params.has('dernier')) {
-  const tab = document.querySelector(`.tab-button[data-year="${params.get('annee')}"]`);
+if (params.has('album')) {
+  const tab = document.querySelector(`.tab-button[data-year="${CSS.escape(params.get('annee') || '')}"]`);
   if (tab) tab.click();
-  const first = document.querySelector('.year-section.active > .event');
-  if (first && first.classList.contains('collapsible')) first.click();
+  const chosen = [...document.querySelectorAll('.year-section.active > .event.collapsible')]
+    .find(event => event.textContent.trim() === params.get('album'));
+  if (chosen) {
+    chosen.click();
+    chosen.scrollIntoView({ block: 'center' });
+  }
 }
 
 // Recherche dans toutes les années. La liste est lue dans la page :
