@@ -60,3 +60,68 @@ if (params.has('dernier')) {
   const first = document.querySelector('.year-section.active > .event');
   if (first && first.classList.contains('collapsible')) first.click();
 }
+
+// Recherche dans toutes les années. La liste est lue dans la page :
+// rien à faire de plus quand on ajoute un album.
+const searchInput = document.querySelector('#recherche');
+const searchResults = document.querySelector('.search-results');
+const searchCount = document.querySelector('.search-count');
+const mainElement = document.querySelector('main');
+
+// Sans accents ni majuscules ; "Bumb'Albi" se trouve avec "bumbalbi" comme avec "albi"
+const simplify = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const toWords = text => text.replace(/[^a-z0-9]+/g, ' ').trim();
+const withoutApostrophes = text => text.replace(/['’]/g, '');
+
+const albums = [...document.querySelectorAll('.year-section a')].map((link, position) => {
+  const section = link.closest('.year-section');
+  const groups = [];
+  for (let box = link.closest('.content'); box; box = box.parentElement.closest('.content')) {
+    groups.unshift(box.previousElementSibling.textContent.trim());
+  }
+  const title = link.textContent.trim();
+  const text = simplify([...groups, title, section.dataset.year].join(' '));
+  return {
+    title, position, href: link.href, year: section.dataset.year,
+    place: [...groups, section.dataset.year].join(' · '),
+    text: ` ${toWords(text)} ${toWords(withoutApostrophes(text))}`
+  };
+}).sort((a, b) => b.year.localeCompare(a.year) || a.position - b.position);
+
+function search() {
+  const words = toWords(withoutApostrophes(simplify(searchInput.value))).split(' ').filter(Boolean);
+  mainElement.classList.toggle('searching', words.length > 0);
+  document.querySelector('.tabs').classList.toggle('searching', words.length > 0);
+  searchResults.replaceChildren();
+  searchCount.textContent = '';
+  if (!words.length) return;
+
+  // Un mot de 1 ou 2 lettres (AW...) doit être au début d'un mot
+  const found = albums.filter(album =>
+    words.every(word => album.text.includes(word.length < 3 ? ' ' + word : word)));
+
+  found.forEach(album => {
+    const row = document.createElement('div');
+    row.className = 'event';
+    const link = document.createElement('a');
+    link.href = album.href;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    const place = document.createElement('span');
+    place.className = 'search-place';
+    place.textContent = album.place;
+    link.append(album.title, place);
+    row.append(link);
+    searchResults.append(row);
+  });
+  searchCount.textContent = found.length
+    ? `${found.length} album${found.length > 1 ? 's' : ''} trouvé${found.length > 1 ? 's' : ''}`
+    : 'Aucun album trouvé. Essaie avec un seul mot.';
+}
+
+searchInput.addEventListener('input', search);
+// Choisir une année quitte la recherche
+document.querySelectorAll('.tab-button').forEach(btn => {
+  btn.addEventListener('click', () => { searchInput.value = ''; search(); });
+});
+search();

@@ -25,6 +25,7 @@ if (carouselImages) {
     currentIndex = index;
     updateSlidePosition();
     updateCredit(currentIndex);
+    if (isZoomed()) zoomOverlay.querySelector('img').src = images[currentIndex].src;
   }
 
   function nextSlide() {
@@ -37,7 +38,8 @@ if (carouselImages) {
 
   function resetInterval() {
     clearInterval(interval);
-    interval = setInterval(nextSlide, 5000);
+    // Pas de défilement automatique pendant qu'on regarde une photo en grand
+    if (!isZoomed()) interval = setInterval(nextSlide, 5000);
   }
 
 
@@ -57,13 +59,19 @@ if (carouselImages) {
   // Zoom on click/double-click
   let zoomOverlay = null;
 
+  function isZoomed() {
+    return zoomOverlay !== null && zoomOverlay.classList.contains('active');
+  }
+
   function createZoomOverlay() {
     zoomOverlay = document.createElement('div');
     zoomOverlay.classList.add('carousel-zoom-overlay');
     zoomOverlay.addEventListener('click', () => {
       zoomOverlay.classList.remove('active');
       document.body.style.overflow = '';
+      resetInterval();
     });
+    addSwipe(zoomOverlay);
     document.body.appendChild(zoomOverlay);
   }
 
@@ -72,7 +80,50 @@ if (carouselImages) {
     zoomOverlay.innerHTML = `<img src="${src}" alt="Zoomed image">`;
     zoomOverlay.classList.add('active');
     document.body.style.overflow = 'hidden';
+    resetInterval();
   }
+
+  // Glissement au doigt, sur le carrousel et sur la photo agrandie
+  function addSwipe(element, onMove = () => {}) {
+    let start = null;
+    let distance = 0;
+
+    element.addEventListener('touchstart', e => {
+      start = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+      distance = 0;
+      if (start) clearInterval(interval);
+    }, { passive: true });
+
+    element.addEventListener('touchmove', e => {
+      if (!start) return;
+      if (e.touches.length > 1) { start = null; onMove(0); return; } // deux doigts : zoom
+      const x = e.touches[0].clientX - start.x;
+      const y = e.touches[0].clientY - start.y;
+      distance = Math.abs(x) > Math.abs(y) ? x : 0;
+      onMove(distance);
+    }, { passive: true });
+
+    const end = cancelled => {
+      const move = start && !cancelled ? distance : 0;
+      start = null;
+      onMove(null);
+      if (move < -40) nextSlide();
+      else if (move > 40) prevSlide();
+      else updateSlidePosition();
+      resetInterval();
+    };
+    element.addEventListener('touchend', () => end(false));
+    element.addEventListener('touchcancel', () => end(true));
+  }
+
+  // La photo suit le doigt ; null = doigt levé, on remet l'animation
+  addSwipe(document.querySelector('.carousel'), distance => {
+    carouselImages.style.transition = distance === null ? '' : 'none';
+    if (distance !== null) {
+      const width = carouselImages.clientWidth;
+      carouselImages.style.transform = `translateX(${distance - currentIndex * width}px)`;
+    }
+  });
 
   images.forEach(img => {
     img.addEventListener('dblclick', () => zoomImage(img.src));
