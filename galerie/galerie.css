@@ -89,6 +89,7 @@ main {
 
 /* Onglets */
 .tabs {
+  flex-wrap: wrap;
   display: flex;
   justify-content: center;
   gap: 1em;
@@ -220,3 +221,8 @@ footer.footer {
 .footer-right img:hover {
   opacity: 0.7;
 }
+
+/* Ligne de contact du pied de page */
+footer.footer { flex-wrap: wrap; gap: 10px; }
+.footer-contact { flex: 1; min-width: 220px; text-align: center; }
+.footer-contact a { color: #F36F21; font-weight: 700; }

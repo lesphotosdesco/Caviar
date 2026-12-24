@@ -41,3 +41,22 @@ window.addEventListener('scroll', () => {
   }
   lastScrollY = window.scrollY;
 });
+
+// Affiche les albums les plus récents en premier (le HTML reste rempli par le bas).
+// Un titre dépliable reste collé à son contenu ; l'ordre à l'intérieur ne change pas.
+document.querySelectorAll('.year-section').forEach(section => {
+  const albums = [...section.children].filter(el => el.classList.contains('event'));
+  albums.forEach(album => {
+    const content = album.classList.contains('collapsible') ? album.nextElementSibling : null;
+    section.prepend(...(content ? [album, content] : [album]));
+  });
+});
+
+// Arrivée depuis « Dernier événement » sur l'accueil
+const params = new URLSearchParams(window.location.search);
+if (params.has('dernier')) {
+  const tab = document.querySelector(`.tab-button[data-year="${params.get('annee')}"]`);
+  if (tab) tab.click();
+  const first = document.querySelector('.year-section.active > .event');
+  if (first && first.classList.contains('collapsible')) first.click();
+}

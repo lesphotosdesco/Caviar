@@ -502,3 +502,36 @@ footer.footer {
 .team-member p {
   margin: 0.5em 0;
 }
+
+/* Ligne de contact du pied de page */
+footer.footer { flex-wrap: wrap; gap: 10px; }
+.footer-contact { flex: 1; min-width: 220px; text-align: center; }
+.footer-contact a { color: #F36F21; font-weight: 700; }
+
+/* Panthéon */
+.pantheon .pantheon-hero {
+  margin: 0 auto 30px;
+  padding: 40px 20px;
+  background: #14203a;
+  border: 1px solid #c9a44c;
+  outline: 6px solid #14203a;
+  border-radius: 4px;
+  color: #f3ead2;
+}
+.pantheon .pantheon-hero h1 { font-family: 'Cinzel', serif; color: #d9b860; letter-spacing: 0.15em; margin: 0 0 10px; }
+.pantheon .pantheon-hero h1::before, .pantheon .pantheon-hero h1::after { content: '✦'; font-size: 0.4em; vertical-align: middle; margin: 0 0.6em; }
+.promo-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 30px; }
+.promo-tabs button {
+  font-family: 'Cinzel', serif; font-weight: 600; font-size: 1rem;
+  padding: 8px 22px; cursor: pointer;
+  background: none; color: #14203a; border: 2px solid #c9a44c; border-radius: 30px;
+}
+.promo-tabs button.active { background: #14203a; color: #d9b860; }
+.pantheon .promo h2 { font-family: 'Cinzel', serif; color: #14203a; border-bottom-color: #c9a44c; font-size: 1.8rem; }
+.pantheon .team-member { background: #fbf8f0; border-top: 4px solid #c9a44c; }
+.pantheon .team-member img { border-color: #c9a44c; box-shadow: 0 0 0 4px #fbf8f0, 0 0 0 5px #c9a44c; }
+.pantheon .team-member h3 { font-family: 'Cinzel', serif; color: #14203a; }
+@media (max-width: 768px) { .pantheon .pantheon-hero h1 { font-size: 2rem; } }
+
+/* Dernier événement (accueil) */
+.latest-event h3 { font-size: 1.6rem; margin: 0 0 20px; color: #333; }
