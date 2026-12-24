@@ -1,0 +1,38 @@
+name: Couvertures des albums
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - galerie/galerie.html
+      - scripts/couvertures.py
+      - .github/workflows/couvertures.yml
+  workflow_dispatch: # bouton "Run workflow" pour relancer à la main
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: couvertures
+  cancel-in-progress: false
+
+jobs:
+  couvertures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/couvertures.py
+      - name: Enregistrer les images et republier le site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add galerie/couvertures
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Ajout des couvertures d'albums"
+          git pull --rebase
+          git push
+          # un commit fait par un workflow ne republie pas Pages : on le demande
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
