@@ -256,3 +256,21 @@ header nav a.active { color: #00AEEF; border-bottom-color: #00AEEF; }
 .search-place { color: #666; font-size: 0.85rem; font-weight: 400; text-align: right; }
 main.searching .year-section { display: none; }
 .tabs.searching .tab-button.active { background: none; color: #00AEEF; transition: none; }
+
+/* Menu sur téléphone : logo à gauche, liens à côté */
+@media (max-width: 768px) {
+  header { flex-direction: row; align-items: center; gap: 12px; padding: 8px 14px; }
+  .logo { flex-shrink: 0; line-height: 0; }
+  .logo img { height: 46px; }
+  header nav ul { flex-direction: row; flex-wrap: wrap; justify-content: flex-end; gap: 0 14px; }
+  header nav a { font-size: 14px; padding: 6px 0 4px; }
+}
+
+/* Galerie sur téléphone : années sur une ligne à faire glisser */
+@media (max-width: 768px) {
+  .tabs { position: relative; flex-wrap: nowrap; justify-content: flex-start; gap: 8px; padding: 10px 14px; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-button { flex-shrink: 0; white-space: nowrap; }
+  main { padding: 16px 14px; }
+  .search { margin-bottom: 1em; }
+}

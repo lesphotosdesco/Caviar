@@ -1,8 +1,17 @@
+// Sur téléphone, les années défilent sur une ligne : on montre toujours celle choisie
+const tabsBar = document.querySelector('.tabs');
+function showActiveTab() {
+  const active = tabsBar.querySelector('.tab-button.active');
+  if (active) tabsBar.scrollLeft = active.offsetLeft - (tabsBar.clientWidth - active.offsetWidth) / 2;
+}
+showActiveTab();
+
 // Changement d'année
 document.querySelectorAll('.tab-button').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.tab-button').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
+    showActiveTab();
 
     const year = btn.dataset.year;
     document.querySelectorAll('.year-section').forEach(section => {

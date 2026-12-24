@@ -14,12 +14,16 @@
   <meta property="og:description" content="Le club photo et vidéo des Mines d'Albi : galerie des événements, prêt de matériel et membres du club.">
   <meta property="og:url" content="https://caviar-site.github.io/Caviar/">
   <meta property="og:image" content="https://caviar-site.github.io/Caviar/images/apercu.jpg">
+  <!-- Ajout à l'écran d'accueil du téléphone -->
+  <link rel="manifest" href="/Caviar/manifest.webmanifest">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="apple-mobile-web-app-title" content="Caviar">
 </head>
 <body>
 
 <header>
   <div class="logo">
-    <a href="index.html"><img src="images/logo.png" alt="Logo Caviar" /></a>
+    <a href="index.html"><img src="images/logo.jpg" alt="Logo Caviar" /></a>
   </div>
   <nav>
     <ul>
@@ -35,7 +39,7 @@
 <section id="hero" class="section-hero">
   <div class="hero-background"></div>
   <div class="hero-content">
-    <img src="images/logo.png" alt="Logo Club Caviar" class="hero-logo" />
+    <img src="images/logo.jpg" alt="Logo Club Caviar" class="hero-logo" />
     <h1>Club Caviar</h1>
     <p>Le club photo des Mines Albi</p>
   </div>
@@ -77,28 +81,28 @@
 
 <div class="carousel">
     <div class="carousel-images">
-      <img src="images/c1.jpg" class="active" alt="Club 1" loading="lazy" data-credit="Lucas VINCENT" />
-      <img src="images/c2.jpg" alt="Club 2" loading="lazy" data-credit="Lucas VINCENT"/>
-      <img src="images/c3.jpg" alt="Club 3" loading="lazy" data-credit="Francisco PIRES DE SA"/>
-      <img src="images/c4.jpg" alt="Club 4" loading="lazy" data-credit="Lucas VINCENT" />
-      <img src="images/c5.jpg" alt="Club 5" loading="lazy" data-credit="Francisco PIRES DE SA" />
-      <img src="images/c6.jpg" alt="Club 6" loading="lazy" data-credit="Lucas VINCENT" />
-      <img src="images/cartel1.jpg" alt="Club 5" loading="lazy" data-credit="Francisco PIRES DE SA" />
-      <img src="images/cartel2.jpg" alt="Club 5" loading="lazy" data-credit="Francisco PIRES DE SA" />
-      <img src="images/c7.jpg" alt="Club 7" loading="lazy" data-credit="Francisco PIRES DE SA" />
-      <img src="images/c8.jpg" alt="Club 8" loading="lazy" data-credit="Francisco PIRES DE SA" />
-      <img src="images/c9.jpg" alt="Club 9" loading="lazy" data-credit="Lucas VINCENT" />
-      <img src="images/c10.jpg" alt="Club 10" loading="lazy" data-credit="Lucas VINCENT" />
-      <img src="images/c11.jpg" alt="Club 11" loading="lazy" data-credit="Lucas VINCENT" />
-      <img src="images/c12.jpg" alt="Club 12" loading="lazy" data-credit="Lucas VINCENT" />
-      <img src="images/c13.jpg" alt="Club 13" loading="lazy" data-credit="Lucas VINCENT" />
-      <img src="images/c14.jpg" alt="Club 14" loading="lazy" data-credit="Léon PELTZER" />
-      <img src="images/c15.jpg" alt="Club 15" loading="lazy" data-credit="Léon PELTZER" />
-      <img src="images/c16.jpg" alt="Club 16" loading="lazy" data-credit="Léon PELTZER" />
-      <img src="images/c17.jpg" alt="Club 17" loading="lazy" data-credit="Léon PELTZER" />
-      <img src="images/c18.jpg" alt="Club 18" loading="lazy" data-credit="Francisco PIRES DE SA" />
-      <img src="images/c19.jpg" alt="Club 19" loading="lazy" data-credit="Francisco PIRES DE SA" />
-      <img src="images/c20.jpg" alt="Club 20" loading="lazy" data-credit="Francisco PIRES DE SA" />  
+      <picture><source media="(max-width: 768px)" srcset="images/mobile/c1.jpg"><img src="images/c1.jpg" class="active" alt="Club 1" loading="lazy" data-credit="Lucas VINCENT" /></picture>
+      <picture><source media="(max-width: 768px)" srcset="images/mobile/c2.jpg"><img src="images/c2.jpg" alt="Club 2" loading="lazy" data-credit="Lucas VINCENT"/></picture>
+      <picture><source media="(max-width: 768px)" srcset="images/mobile/c3.jpg"><img src="images/c3.jpg" alt="Club 3" loading="lazy" data-credit="Francisco PIRES DE SA"/></picture>
+      <picture><source media="(max-width: 768px)" srcset="images/mobile/c4.jpg"><img src="images/c4.jpg" alt="Club 4" loading="lazy" data-credit="Lucas VINCENT" /></picture>
+      <picture><source media="(max-width: 768px)" srcset="images/mobile/c5.jpg"><img src="images/c5.jpg" alt="Club 5" loading="lazy" data-credit="Francisco PIRES DE SA" /></picture>
+      <picture><source media="(max-width: 768px)" srcset="images/mobile/c6.jpg"><img src="images/c6.jpg" alt="Club 6" loading="lazy" data-credit="Lucas VINCENT" /></picture>
+      <picture><source media="(max-width: 768px)" srcset="images/mobile/cartel1.jpg"><img src="images/cartel1.jpg" alt="Club 5" loading="lazy" data-credit="Francisco PIRES DE SA" /></picture>
+      <picture><source media="(max-width: 768px)" srcset="images/mobile/cartel2.jpg"><img src="images/cartel2.jpg" alt="Club 5" loading="lazy" data-credit="Francisco PIRES DE SA" /></picture>
+      <picture><source media="(max-width: 768px)" srcset="images/mobile/c7.jpg"><img src="images/c7.jpg" alt="Club 7" loading="lazy" data-credit="Francisco PIRES DE SA" /></picture>
+      <picture><source media="(max-width: 768px)" srcset="images/mobile/c8.jpg"><img src="images/c8.jpg" alt="Club 8" loading="lazy" data-credit="Francisco PIRES DE SA" /></picture>
+      <picture><source media="(max-width: 768px)" srcset="images/mobile/c9.jpg"><img src="images/c9.jpg" alt="Club 9" loading="lazy" data-credit="Lucas VINCENT" /></picture>
+      <picture><source media="(max-width: 768px)" srcset="images/mobile/c10.jpg"><img src="images/c10.jpg" alt="Club 10" loading="lazy" data-credit="Lucas VINCENT" /></picture>
+      <picture><source media="(max-width: 768px)" srcset="images/mobile/c11.jpg"><img src="images/c11.jpg" alt="Club 11" loading="lazy" data-credit="Lucas VINCENT" /></picture>
+      <picture><source media="(max-width: 768px)" srcset="images/mobile/c12.jpg"><img src="images/c12.jpg" alt="Club 12" loading="lazy" data-credit="Lucas VINCENT" /></picture>
+      <picture><source media="(max-width: 768px)" srcset="images/mobile/c13.jpg"><img src="images/c13.jpg" alt="Club 13" loading="lazy" data-credit="Lucas VINCENT" /></picture>
+      <picture><source media="(max-width: 768px)" srcset="images/mobile/c14.jpg"><img src="images/c14.jpg" alt="Club 14" loading="lazy" data-credit="Léon PELTZER" /></picture>
+      <picture><source media="(max-width: 768px)" srcset="images/mobile/c15.jpg"><img src="images/c15.jpg" alt="Club 15" loading="lazy" data-credit="Léon PELTZER" /></picture>
+      <picture><source media="(max-width: 768px)" srcset="images/mobile/c16.jpg"><img src="images/c16.jpg" alt="Club 16" loading="lazy" data-credit="Léon PELTZER" /></picture>
+      <picture><source media="(max-width: 768px)" srcset="images/mobile/c17.jpg"><img src="images/c17.jpg" alt="Club 17" loading="lazy" data-credit="Léon PELTZER" /></picture>
+      <picture><source media="(max-width: 768px)" srcset="images/mobile/c18.jpg"><img src="images/c18.jpg" alt="Club 18" loading="lazy" data-credit="Francisco PIRES DE SA" /></picture>
+      <picture><source media="(max-width: 768px)" srcset="images/mobile/c19.jpg"><img src="images/c19.jpg" alt="Club 19" loading="lazy" data-credit="Francisco PIRES DE SA" /></picture>
+      <picture><source media="(max-width: 768px)" srcset="images/mobile/c20.jpg"><img src="images/c20.jpg" alt="Club 20" loading="lazy" data-credit="Francisco PIRES DE SA" /></picture>
     </div>
 
   <div class="carousel-credit"></div>

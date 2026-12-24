@@ -6,6 +6,21 @@ const creditEl = document.querySelector('.carousel-credit');
 
 // Le carrousel n'existe que sur la page d'accueil
 if (carouselImages) {
+  // Chaque photo est posée sur sa propre version floutée, qui remplit le cadre
+  images.forEach(img => {
+    const picture = img.closest('picture') || img;
+    const source = picture.querySelector('source');
+    const slide = document.createElement('div');
+    slide.className = 'slide';
+    picture.before(slide);
+    const blur = document.createElement('img');
+    blur.className = 'slide-blur';
+    blur.alt = '';
+    blur.loading = 'lazy';
+    blur.src = source ? source.srcset : img.src;
+    slide.append(blur, picture);
+  });
+
   let currentIndex = 0;
   let interval;
 
@@ -19,10 +34,19 @@ if (carouselImages) {
     creditEl.textContent = creditText;
   }
 
+  // Charge la photo affichée et ses voisines, pour glisser sans attendre
+  function loadAround(index) {
+    [index - 1, index, index + 1].forEach(i => {
+      const slide = images[(i + images.length) % images.length].closest('.slide');
+      slide.querySelectorAll('img').forEach(img => { img.loading = 'eager'; });
+    });
+  }
+
   function showSlide(index) {
     if (index < 0) index = images.length - 1;
     if (index >= images.length) index = 0;
     currentIndex = index;
+    loadAround(index);
     updateSlidePosition();
     updateCredit(currentIndex);
     if (isZoomed()) zoomOverlay.querySelector('img').src = images[currentIndex].src;
@@ -145,6 +169,13 @@ if (carouselImages) {
   window.addEventListener('resize', updateSlidePosition);
   updateSlidePosition();
   updateCredit(currentIndex);
+  // Les voisines ne se chargent que lorsque le carrousel approche de l'écran
+  new IntersectionObserver((entries, observer) => {
+    if (entries.some(entry => entry.isIntersecting)) {
+      loadAround(currentIndex);
+      observer.disconnect();
+    }
+  }, { rootMargin: '600px' }).observe(document.querySelector('.carousel'));
 }
 
 // Header disparition rapide au scroll
