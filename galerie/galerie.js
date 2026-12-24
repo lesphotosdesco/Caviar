@@ -61,15 +61,61 @@ document.querySelectorAll('.year-section').forEach(section => {
   });
 });
 
-// Arrivée depuis la pellicule de l'accueil : on ouvre l'événement choisi
+// Bouton « Partager » de chaque événement (ajouté tout seul, rien à écrire dans le HTML)
+const shareToast = document.createElement('p');
+shareToast.className = 'share-toast';
+shareToast.setAttribute('role', 'status');
+document.body.append(shareToast);
+let shareToastTimer;
+
+async function shareEvent(title, year) {
+  const url = location.origin + location.pathname + '?' + new URLSearchParams({ annee: year, album: title });
+  // Téléphone : menu de partage habituel. Ordinateur : on copie le lien.
+  if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+    try {
+      await navigator.share({ title: `${title} - Club Caviar`, url });
+      return;
+    } catch (error) {
+      if (error.name === 'AbortError') return; // partage annulé
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+  } catch {
+    window.prompt('Copie ce lien :', url);
+    return;
+  }
+  shareToast.textContent = 'Lien copié !';
+  shareToast.classList.add('visible');
+  clearTimeout(shareToastTimer);
+  shareToastTimer = setTimeout(() => shareToast.classList.remove('visible'), 2000);
+}
+
+document.querySelectorAll('.year-section > .event').forEach(event => {
+  const title = event.textContent.trim();
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'share-button';
+  button.title = 'Partager';
+  button.setAttribute('aria-label', `Partager ${title}`);
+  button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>';
+  button.addEventListener('click', e => {
+    e.stopPropagation(); // ne déplie pas l'événement
+    shareEvent(title, event.closest('.year-section').dataset.year);
+  });
+  event.append(button);
+});
+
+// Arrivée depuis l'accueil ou un lien partagé : on montre l'événement choisi
 const params = new URLSearchParams(window.location.search);
 if (params.has('album')) {
   const tab = document.querySelector(`.tab-button[data-year="${CSS.escape(params.get('annee') || '')}"]`);
   if (tab) tab.click();
-  const chosen = [...document.querySelectorAll('.year-section.active > .event.collapsible')]
+  const chosen = [...document.querySelectorAll('.year-section.active > .event')]
     .find(event => event.textContent.trim() === params.get('album'));
   if (chosen) {
-    chosen.click();
+    if (chosen.classList.contains('collapsible')) chosen.click();
+    chosen.classList.add('chosen');
     chosen.scrollIntoView({ block: 'center' });
   }
 }
